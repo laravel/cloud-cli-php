@@ -12,6 +12,8 @@ enum StarterKit: string
     case LARAVEL_VUE = 'laravel-vue';
     case LARAVEL_LIVEWIRE = 'laravel-livewire';
     case LARAVEL_SVELTE = 'laravel-svelte';
+    case LARAVEL_RUST = 'laravel-rust';
+    case LARAVEL_GO = 'laravel-go';
     case NEXTJS = 'nextjs';
     case NUXT = 'nuxt';
     case EXPRESS = 'express';
@@ -29,6 +31,8 @@ enum StarterKit: string
             self::LARAVEL_VUE => 'Laravel + Vue',
             self::LARAVEL_LIVEWIRE => 'Laravel + Livewire',
             self::LARAVEL_SVELTE => 'Laravel + Svelte',
+            self::LARAVEL_RUST => 'Laravel (Rust)',
+            self::LARAVEL_GO => 'Laravel (Go)',
             self::NEXTJS => 'Next.js',
             self::NUXT => 'Nuxt',
             self::EXPRESS => 'Express',

@@ -48,7 +48,7 @@ class NewApplication extends BaseCommand
     use WatchesDeployments;
 
     protected $signature = 'new
-                            {--starter-kit= : Starter kit (laravel, laravel-react, laravel-vue, laravel-livewire, laravel-svelte, nextjs, nuxt, express, go, django, fastapi, rails, astro)}
+                            {--starter-kit= : Starter kit (laravel, laravel-react, laravel-vue, laravel-livewire, laravel-svelte, laravel-rust, laravel-go, nextjs, nuxt, express, go, django, fastapi, rails, astro)}
                             {--repository= : New GitHub repository to create (owner/name). Must not exist yet}
                             {--name= : Application name. Default: the repository name}
                             {--region= : Region. Default: most-used or us-east-2}

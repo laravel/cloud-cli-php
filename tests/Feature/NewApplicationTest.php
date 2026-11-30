@@ -237,6 +237,11 @@ it('creates an Astro application without a database', function () {
         ->and($this->sent)->toBe(['create-application']);
 });
 
+it('creates an application from the Rust and Go starter kits', function (string $kit) {
+    expect(runNew(['--starter-kit' => $kit, '--database' => 'none']))->toBe(0)
+        ->and($this->sentBody['starter_kit'])->toBe($kit);
+})->with(['laravel-rust', 'laravel-go']);
+
 it('skips the database for kits outside Laravel', function () {
     runNew(['--starter-kit' => 'nextjs']);
 
