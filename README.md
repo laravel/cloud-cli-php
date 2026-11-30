@@ -1,7 +1,7 @@
 # Laravel Cloud CLI
 
 > [!WARNING]
-> This package is abandoned and will receive no more updates. Use [`@laravel/cloud-cli`](https://www.npmjs.com/package/@laravel/cloud-cli) instead:
+> This package is abandoned and will no longer receive updates. Use [`@laravel/cloud-cli`](https://www.npmjs.com/package/@laravel/cloud-cli) instead:
 >
 > ```sh
 > npm install -g @laravel/cloud-cli
