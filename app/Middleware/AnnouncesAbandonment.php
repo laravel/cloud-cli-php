@@ -12,7 +12,7 @@ class AnnouncesAbandonment implements CommandMiddleware
     use SkipsInternalCommands;
 
     public const MESSAGE = <<<'TXT'
-    <comment>laravel/cloud-cli is abandoned and will receive no more updates.</comment>
+    <comment>laravel/cloud-cli is abandoned and will no longer receive updates.</comment>
     Install its replacement with <info>npm install -g @laravel/cloud-cli</info> or <info>brew install laravel/tap/cloud</info>.
     Your saved tokens carry over. Learn more: https://www.npmjs.com/package/@laravel/cloud-cli
 
