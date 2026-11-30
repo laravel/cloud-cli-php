@@ -69,11 +69,11 @@ If a project-local installation is not available, install the CLI globally with 
 
 Commands follow a CRUD pattern: `resource:list`, `resource:get`, `resource:create`, `resource:update`, `resource:delete`.
 
-Available resources: `application`, `environment`, `instance`, `database-cluster`, `database`, `database-user`, `cache`, `bucket`, `domain`, `websocket-cluster`, `background-process`, `scheduled-command`, `secret`, `command`, `deployment`.
+Available resources: `application`, `environment`, `instance`, `database-cluster`, `database`, `database-user`, `cache`, `bucket`, `domain`, `webhook-endpoint`, `websocket-cluster`, `background-process`, `scheduled-command`, `secret`, `command`, `deployment`.
 
 Some resources have additional commands (e.g., `domain:verify`, `database:open`, `instance:sizes`, `cache:types`, `database:types`, `<resource>:metrics`). Discover these via `cloud -h`.
 
-`database-user:create` returns the new user's password once and never again. JSON output masks it unless you pass `--show-sensitive`, so pass it when the password is needed.
+`database-user:create` returns the new user's password once and never again. JSON output masks it unless you pass `--show-sensitive`, so pass it when the password is needed. The same goes for the signing secret from `webhook-endpoint:create` and `webhook-endpoint:rotate-secret`.
 
 Never hardcode command signatures. Always run `cloud <command> -h` to discover options at runtime.
 
@@ -118,6 +118,8 @@ Determine the task and follow the matching path:
   - Subdomain (`app.example.com`): pass `--www-redirect=none`. Nobody serves `www.app.example.com`, so a www variant never validates.
   - Apex (`example.com`): ask the user whether www redirects to the root (`www_to_root`) or the reverse (`root_to_www`).
   - Leave `--wildcard-enabled` off unless the user asks for wildcard subdomains.
+
+- Deployment webhooks: `cloud webhook-endpoint:create {environment} --url=https://... --events=deployment.succeeded,deployment.failed --show-sensitive --json -n` returns the signing secret once; store it where the receiving app reads it. Check the endpoint with `cloud webhook-endpoint:test {endpoint} --json -n` (non-zero exit when the ping fails) and past attempts with `cloud webhook-endpoint:deliveries {endpoint} --json -n`. `webhook-endpoint:rotate-secret` stops the old secret working at once, so it needs `--force` with `-n`; confirm with the user first.
 
 - Edge cache: `cloud environment:purge-edge-cache {environment} -n` purges everything; pass one of `--path=/blog/post`, `--prefix=/blog/`, or `--tag=<cache-tag>` to purge less. Tags need a dedicated edge network.
 

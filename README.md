@@ -291,6 +291,23 @@ op read "op://vault/stripe/api-key" | cloud secret:create --name=STRIPE_KEY -n
 | `cloud domain:delete` | Delete a domain    |
 | `cloud domain:verify` | Verify domain DNS  |
 
+### Webhooks
+
+| Command                                | Description                                       |
+| -------------------------------------- | ------------------------------------------------- |
+| `cloud webhook-endpoint:list`          | List an environment's webhook endpoints           |
+| `cloud webhook-endpoint:get`           | Get webhook endpoint details                      |
+| `cloud webhook-endpoint:create`        | Create a webhook endpoint for deployment events   |
+| `cloud webhook-endpoint:update`        | Update a webhook endpoint's URL, events, or state |
+| `cloud webhook-endpoint:delete`        | Delete a webhook endpoint                         |
+| `cloud webhook-endpoint:test`          | Send a `ping` and show the delivery               |
+| `cloud webhook-endpoint:deliveries`    | List the last 50 deliveries                       |
+| `cloud webhook-endpoint:rotate-secret` | Generate a new signing secret                     |
+
+Cloud sends a signed `POST` to the endpoint for each deployment event it subscribes to: `deployment.live`, `deployment.succeeded`, `deployment.failed`, and `deployment.post_deploy_failed`. Pass `--events` once per event or as a comma-separated list. An environment can have up to five endpoints.
+
+The signing secret is returned only by `webhook-endpoint:create` and `webhook-endpoint:rotate-secret`. Both show it to a person; JSON output masks it unless you pass `--show-sensitive`. Rotating stops the old secret working immediately, so it asks for confirmation (or `--force`). `webhook-endpoint:test` exits non-zero when the ping fails or is blocked. Endpoints can be given by ID or by URL.
+
 ### Email (Resend)
 
 | Command                | Description                                          |

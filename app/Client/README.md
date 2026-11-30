@@ -157,6 +157,16 @@ $data = $response->json();
 - `UpdateWebSocketApplicationRequest` - Update an application
 - `DeleteWebSocketApplicationRequest` - Delete an application
 
+#### Webhook Endpoints
+- `ListWebhookEndpointsRequest` - List webhook endpoints for an environment
+- `GetWebhookEndpointRequest` - Get a specific webhook endpoint
+- `CreateWebhookEndpointRequest` - Create a webhook endpoint (the response holds its only copy of the signing secret)
+- `UpdateWebhookEndpointRequest` - Update a webhook endpoint's URL, events, or enabled state
+- `DeleteWebhookEndpointRequest` - Delete a webhook endpoint
+- `TestWebhookEndpointRequest` - Send a `ping` event and return the delivery
+- `ListWebhookDeliveriesRequest` - List the last 50 deliveries to a webhook endpoint
+- `RotateWebhookEndpointSecretRequest` - Generate a new signing secret (the old one stops working immediately)
+
 #### Meta
 - `GetOrganizationRequest` - Get the authenticated organization
 - `ListRegionsRequest` - List available regions

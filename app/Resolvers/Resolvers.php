@@ -110,6 +110,11 @@ class Resolvers
         return $this->make(WebSocketApplicationResolver::class);
     }
 
+    public function webhookEndpoint(): WebhookEndpointResolver
+    {
+        return $this->make(WebhookEndpointResolver::class);
+    }
+
     /**
      * @template T of Resolver
      *

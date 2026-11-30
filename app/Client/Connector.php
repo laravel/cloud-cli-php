@@ -26,6 +26,7 @@ use App\Client\Resources\ResendResource;
 use App\Client\Resources\ScheduledCommandsResource;
 use App\Client\Resources\SecretsResource;
 use App\Client\Resources\UsageResource;
+use App\Client\Resources\WebhookEndpointsResource;
 use App\Client\Resources\WebSocketApplicationsResource;
 use App\Client\Resources\WebSocketClustersResource;
 use App\Cloud;
@@ -270,6 +271,11 @@ class Connector extends SaloonConnector implements HasPagination
     public function usage(): UsageResource
     {
         return new UsageResource($this);
+    }
+
+    public function webhookEndpoints(): WebhookEndpointsResource
+    {
+        return new WebhookEndpointsResource($this);
     }
 
     public function cliAuth(): CliAuthResource

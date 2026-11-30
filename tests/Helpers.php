@@ -773,3 +773,46 @@ function updatableInstanceResponse(array $attributes = []): array
         'relationships' => ['environment' => ['data' => ['id' => 'env-1', 'type' => 'environments']]],
     ], 'included' => [createEnvironmentResponse()]];
 }
+
+function webhookEndpointResponse(array $overrides = []): array
+{
+    return [
+        'id' => $overrides['id'] ?? 'whe-1',
+        'type' => 'webhook_endpoints',
+        'attributes' => array_merge([
+            'url' => 'https://example.com/webhooks/cloud',
+            'events' => ['deployment.succeeded', 'deployment.failed'],
+            'enabled' => true,
+            'last_delivery_at' => '2026-01-02T00:00:00.000000Z',
+            'last_outcome' => 'succeeded',
+            'created_at' => '2026-01-01T00:00:00.000000Z',
+        ], $overrides['attributes'] ?? []),
+    ];
+}
+
+function webhookDeliveryResponse(array $overrides = []): array
+{
+    return [
+        'id' => $overrides['id'] ?? 'whd-1',
+        'type' => 'webhook_deliveries',
+        'attributes' => array_merge([
+            'event_id' => 'evt-1',
+            'event' => 'deployment.succeeded',
+            'attempt' => 1,
+            'outcome' => 'succeeded',
+            'request' => [
+                'url' => 'https://example.com/webhooks/cloud',
+                'headers' => ['X-Cloud-Event' => 'deployment.succeeded', 'X-Cloud-Signature' => 'sha256=abc'],
+                'body' => '{"event":"deployment.succeeded"}',
+            ],
+            'response' => [
+                'status_code' => 200,
+                'headers' => ['Content-Type' => 'text/plain'],
+                'body' => 'OK',
+            ],
+            'error' => null,
+            'duration_ms' => 142,
+            'created_at' => '2026-01-02T00:00:00.000000Z',
+        ], $overrides['attributes'] ?? []),
+    ];
+}
