@@ -36,6 +36,7 @@ beforeEach(function () {
         'cluster_id' => 'cluster-1',
         'aws_role_arn' => 'arn:aws:iam::123456789012:role/laravel-cloud',
         'aws_trust_policy' => '{"Version":"2012-10-17","Statement":[]}',
+        'display_name' => 'Production',
         'internal_networking' => [
             'enabled' => true,
             'hostname' => 'production.internal',
@@ -360,4 +361,18 @@ it('turns the read-only build token off interactively', function () {
     $this->artisan('test:interactive-environment-update', ['environment' => 'env-1'])->assertSuccessful();
 
     expect($this->sent->body)->toBe(['uses_read_only_build_token' => false]);
+});
+
+it('exposes the display name', function () {
+    Artisan::call('environment:get', [
+        'environment' => 'env-1',
+        '--json' => true,
+        '--fields' => 'name,displayName',
+        '--no-interaction' => true,
+    ]);
+
+    expect(json_decode(Artisan::output(), true))->toBe([
+        'name' => 'production',
+        'displayName' => 'Production',
+    ]);
 });

@@ -74,6 +74,7 @@ class Environment extends Data
         /** The API sends it only for an environment on a dedicated cluster, in an organization with bring your own IAM role. */
         public readonly ?string $awsRoleArn = null,
         public readonly ?string $awsTrustPolicy = null,
+        public readonly ?string $displayName = null,
     ) {
         //
     }
@@ -123,6 +124,7 @@ class Environment extends Data
             'clusterId' => $attributes['cluster_id'] ?? null,
             'awsRoleArn' => $attributes['aws_role_arn'] ?? null,
             'awsTrustPolicy' => $attributes['aws_trust_policy'] ?? null,
+            'displayName' => $attributes['display_name'] ?? null,
             'resend' => isset($attributes['resend']) ? EnvironmentResend::createFromResponse($attributes['resend']) : null,
         ];
 
