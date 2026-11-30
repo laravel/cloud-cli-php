@@ -1,5 +1,16 @@
 # Laravel Cloud CLI
 
+> [!WARNING]
+> This package is abandoned and will no longer receive updates. Use [`@laravel/cloud-cli`](https://www.npmjs.com/package/@laravel/cloud-cli) instead:
+>
+> ```sh
+> npm install -g @laravel/cloud-cli
+> # or
+> brew install laravel/tap/cloud
+> ```
+>
+> Remove this one with `composer global remove laravel/cloud-cli` or `composer remove --dev laravel/cloud-cli`. The new CLI reads the same `~/.config/cloud/config.json`, so your saved tokens carry over.
+
 A Laravel Zero CLI for deploying and managing applications on [Laravel Cloud](https://cloud.laravel.com). Authenticate via OAuth, create and manage applications, environments, databases, caches, object storage, domains, and more—all from the terminal.
 
 ## Requirements
