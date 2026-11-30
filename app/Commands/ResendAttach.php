@@ -49,7 +49,9 @@ class ResendAttach extends BaseCommand
         $environment = $this->resolveResendEnvironment(attached: false, includes: ['application']);
 
         if ($environment->resend) {
-            $this->failAndExit("Resend is already attached to {$environment->name}, sending as {$environment->resend->sender()}. Change the sender with `cloud resend:update`.");
+            $sendingAs = ($sender = $environment->resend->sender()) !== null ? ", sending as {$sender}" : '';
+
+            $this->failAndExit("Resend is already attached to {$environment->name}{$sendingAs}. Change the sender with `cloud resend:update`.");
         }
 
         $domains = $this->verifiedSendingDomains();

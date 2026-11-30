@@ -123,7 +123,7 @@ trait ManagesResend
     /**
      * @param  list<string>  $domains
      */
-    protected function promptForSender(array $domains, ?string $currentAddress, string $currentName): void
+    protected function promptForSender(array $domains, ?string $currentAddress, ?string $currentName): void
     {
         $this->form()->prompt(
             'from_address',
@@ -137,7 +137,7 @@ trait ManagesResend
             fn ($resolver) => $resolver
                 ->fromInput(fn (?string $value) => text(
                     label: 'Sender name',
-                    default: $value ?? $currentName,
+                    default: $value ?? $currentName ?? '',
                     required: true,
                 ))
                 ->nonInteractively(fn () => $currentName),

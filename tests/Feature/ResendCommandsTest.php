@@ -11,6 +11,7 @@ use App\Client\Resources\Resend\UpdateResendRequest;
 use App\Cloud;
 use App\ConfigRepository;
 use App\Dto\Application;
+use App\Dto\EnvironmentResend;
 use App\Dto\Organization;
 use App\Git;
 use Illuminate\Support\Composer;
@@ -267,6 +268,45 @@ it('updates the sender and keeps the fields it was not given', function () {
         'from_name' => 'My App',
     ]);
 });
+
+it('updates a sender the API reports as unset', function () {
+    $sent = setupResendMocks(resend: resendSettings(['from_address' => null, 'from_name' => null]));
+
+    $this->artisan('resend:update', [
+        'environment' => 'env-1',
+        '--from-address' => 'team@example.com',
+        '--from-name' => 'Acme',
+        '--no-interaction' => true,
+    ])->assertSuccessful();
+
+    expect($sent()->update['body'])->toBe([
+        'from_address' => 'team@example.com',
+        'from_name' => 'Acme',
+    ]);
+});
+
+it('requires the sender name when the API reports none', function () {
+    $sent = setupResendMocks(resend: resendSettings(['from_name' => null]));
+
+    $this->artisan('resend:update', [
+        'environment' => 'env-1',
+        '--from-address' => 'team@example.com',
+        '--no-interaction' => true,
+    ])->assertFailed();
+
+    expect($sent()->update ?? null)->toBeNull();
+});
+
+it('reads a Resend sender with either half unset', function (?string $address, ?string $name, ?string $sender) {
+    $resend = EnvironmentResend::createFromResponse(resendSettings(['from_address' => $address, 'from_name' => $name]));
+
+    expect($resend->sender())->toBe($sender);
+})->with([
+    'both' => ['hello@example.com', 'My App', 'My App <hello@example.com>'],
+    'no name' => ['hello@example.com', null, 'hello@example.com'],
+    'no address' => [null, 'My App', 'My App'],
+    'neither' => [null, null, null],
+]);
 
 it('refuses to update when Resend is not attached', function () {
     $sent = setupResendMocks();
