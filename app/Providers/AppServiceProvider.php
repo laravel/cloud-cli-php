@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Middleware\AnnouncesAbandonment;
 use App\Middleware\CommandMiddlewareManager;
 use App\Middleware\OffersSkillsInstall;
 use App\Middleware\RequiresAuthToken;
@@ -82,6 +83,7 @@ class AppServiceProvider extends ServiceProvider
         $manager = $this->app->make(CommandMiddlewareManager::class);
 
         $manager->register(SuppressOutputIfJson::class);
+        $manager->register(AnnouncesAbandonment::class);
         $manager->register(RequiresAuthToken::class);
         $manager->register(OffersSkillsInstall::class);
 
